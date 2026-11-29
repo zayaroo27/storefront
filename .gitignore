@@ -1,0 +1,22 @@
+# Virtual Environment
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Django migrations (Optional, but often ignored for fresh setups)
+# */migrations/
+# !*/migrations/__init__.py
+
+# Environment variables
+.env
+
+# VS Code settings
+.vscode/
