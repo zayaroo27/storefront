@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'playground',
     "debug_toolbar",
     "store",
-    "tag"
+    "tag",
+    "likes"
 ]
 
 MIDDLEWARE = [
