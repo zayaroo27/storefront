@@ -7,8 +7,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
 from rest_framework import status
-from .models import OrderItem, Product,Collection
-from .serializers import ProductSerializer,CollectionSerializer
+from .models import OrderItem, Product,Collection, Review
+from .serializers import ProductSerializer,CollectionSerializer,ReviewSerializer
 
 
 class ProductViewSet(ModelViewSet):
@@ -36,3 +36,6 @@ class CollectionViewSet(ModelViewSet):
      #      collection.delete()
      #      return Response(status=status.HTTP_204_NO_CONTENT)
 
+class ReviewViewSet(ModelViewSet):
+     queryset=Review.objects.all()
+     serializer_class=ReviewSerializer

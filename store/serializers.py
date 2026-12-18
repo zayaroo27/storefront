@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from rest_framework import serializers
 
-from store.models import Product,Collection
+from store.models import Product,Collection,Review
 
 class CollectionSerializer(serializers.ModelSerializer):
 
@@ -39,3 +39,7 @@ class ProductSerializer(serializers.ModelSerializer):
     # def update(self, instance, validated_data):
     #     return 
 
+class ReviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Review
+        fields=['id','name','description','product']
