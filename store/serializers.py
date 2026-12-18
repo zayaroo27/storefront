@@ -6,16 +6,12 @@ from store.models import Product,Collection
 
 class CollectionSerializer(serializers.ModelSerializer):
 
-    product_count=serializers.SerializerMethodField(method_name="cal_product_count")
+    product_count = serializers.IntegerField(read_only=True)
 
     class Meta:
         model=Collection
         fields=['id','title','product_count']
 
-    
-
-    def cal_product_count(self,collection):
-        return collection.product_set.count()
     
 
 
