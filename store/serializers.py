@@ -57,7 +57,7 @@ class SimpleProductSerializer(serializers.ModelSerializer):
                 
     price=serializers.DecimalField(max_digits=6,decimal_places=2,source='unit_price')
     
-class CartItemSerialiser(serializers.ModelSerializer):
+class CartItemSerializer(serializers.ModelSerializer):
     product=SimpleProductSerializer()
     total_price=serializers.SerializerMethodField()
     def get_total_price(self,cart_item:CartItem):
@@ -68,7 +68,7 @@ class CartItemSerialiser(serializers.ModelSerializer):
 
 class CartSerializer(serializers.ModelSerializer):
     id=serializers.UUIDField(read_only=True)
-    items=CartItemSerialiser(many=True)
+    items=CartItemSerializer(many=True,read_only=True)
     total_price=serializers.SerializerMethodField()
     def get_total_price(self,cart:Cart):
         return sum([item.product.unit_price * item.quantity for item in cart.items.all()])
