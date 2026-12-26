@@ -12,8 +12,7 @@ from rest_framework import status
 from .pagination import DefaultPagination
 from .filter import ProductFilter
 from .models import CartItem, OrderItem, Product,Collection, Review,Cart
-from .serializers import ProductSerializer,CollectionSerializer,ReviewSerializer,CartSerializer,CartItemSerializer
-
+from .serializers import ProductSerializer,CollectionSerializer,ReviewSerializer,CartSerializer,CartItemSerializer,CartItemCreateSerializer
 
 class ProductViewSet(ModelViewSet):
      queryset=Product.objects.all()
@@ -60,7 +59,14 @@ class CartViewSet(CreateModelMixin,
           serializer_class=CartSerializer
 
 class CartItemViewSet(ModelViewSet):
-      serializer_class=CartItemSerializer
+
+      def get_serializer_context(self):
+          return {'cart_id':self.kwargs['cart_pk']}
+      def get_serializer_class(self):
+          if self.request.method=='POST':
+               return CartItemCreateSerializer
+          return CartItemSerializer
+          
       def get_queryset(self):
             return CartItem.objects\
                .filter(cart_id=self.kwargs['cart_pk'])\

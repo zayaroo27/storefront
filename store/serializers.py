@@ -56,7 +56,31 @@ class SimpleProductSerializer(serializers.ModelSerializer):
             fields=['id','title','price','collection']
                 
     price=serializers.DecimalField(max_digits=6,decimal_places=2,source='unit_price')
-    
+
+class CartItemCreateSerializer(serializers.ModelSerializer):
+    product_id=serializers.IntegerField()
+
+    def save(self,**kwargs):
+        cart_id=self.context['cart_id']
+        product_id=self.validated_data['product_id']
+        quantity=self.validated_data['quantity']
+
+        try:
+            cart_item=CartItem.objects.get(cart_id=cart_id,product_id=product_id)
+            cart_item.quantity+=quantity
+            cart_item.save()
+            self.instance=cart_item
+        except CartItem.DoesNotExist:
+            self.instance=CartItem.objects.create(cart_id=cart_id,**self.validated_data)
+
+        return self.instance
+
+            
+        
+
+    class Meta:
+        model=CartItem
+        fields=['id','product_id','quantity']
 class CartItemSerializer(serializers.ModelSerializer):
     product=SimpleProductSerializer()
     total_price=serializers.SerializerMethodField()
