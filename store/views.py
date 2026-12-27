@@ -60,7 +60,7 @@ class CartViewSet(CreateModelMixin,
 
 class CartItemViewSet(ModelViewSet):
 
-     http_method_names=['get','put','patch','delete']
+     http_method_names=['get','post','patch','delete']
      def get_serializer_context(self):
           return {'cart_id':self.kwargs['cart_pk']}
      def get_serializer_class(self):
